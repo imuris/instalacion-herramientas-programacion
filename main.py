@@ -1,71 +1,63 @@
-import utilidades
+import matematicas
+import validaciones
 
 
 while True:
 
-    print("\n===== MODULO DE UTILIDADES =====")
-    print("Escribe 'salir' para terminar el programa.")
+    print("\n===== PROGRAMA DE FUNCIONES =====")
+    print("1. Funciones matematicas")
+    print("2. Validaciones")
+    print("3. Salir")
 
-    # Solicitar fecha
-    fecha = input("\nIngresa la fecha (dia-mes-año): ")
+    opcion = input("\nSelecciona una opcion: ")
 
-    if fecha.lower() == "salir":
+    if opcion == "1":
+
+        print("\n--- FUNCIONES MATEMATICAS ---")
+
+        try:
+            radio = float(input("Ingresa el radio del circulo: "))
+
+            if radio < 0:
+                print("El radio no puede ser negativo.")
+            else:
+                print("Area del circulo:",
+                      matematicas.area_circulo(radio))
+
+                print("Perimetro del circulo:",
+                      matematicas.perimetro_circulo(radio))
+
+            numero = int(input("\nIngresa un numero para comprobar si es primo: "))
+            print("¿Es primo?:", matematicas.es_primo(numero))
+
+            numero = int(input("\nIngresa un numero para calcular su factorial: "))
+            print("Factorial:", matematicas.factorial(numero))
+
+        except ValueError as error:
+            print("Error:", error)
+
+    elif opcion == "2":
+
+        print("\n--- VALIDACIONES ---")
+
+        try:
+            edad = int(input("Ingresa tu edad: "))
+            print("¿Puede votar?:", validaciones.puede_votar(edad))
+
+            texto = input("\nIngresa una palabra o frase: ")
+            print("¿Es palindromo?:",
+                  validaciones.es_palindromo(texto))
+
+            email = input("\nIngresa un correo electronico: ")
+            print("¿El correo es valido?:",
+                  validaciones.es_email_valido(email))
+
+        except ValueError:
+            print("Error: Ingresa una edad numerica valida.")
+
+    elif opcion == "3":
+        print("\nPrograma finalizado")
         break
 
-    try:
-        print("\nUna semana despues:",
-              utilidades.fecha_semana_despues(fecha))
-
-        print("Un mes antes:",
-              utilidades.fecha_mes_antes(fecha))
-
-    except ValueError:
-        print("Error: La fecha ingresada no es valida.")
-        continue
-
-    # Solicitar dos cadenas
-    cad1 = input("\nIngresa la primera cadena: ")
-
-    if cad1.lower() == "salir":
-        break
-
-    cad2 = input("Ingresa la segunda cadena: ")
-
-    if cad2.lower() == "salir":
-        break
-
-    resultado = utilidades.comparar_cadenas(cad1, cad2)
-
-    print("\nComparacion de cadenas:")
-    print("Tienen la misma longitud:", resultado[0])
-    print("Son iguales:", resultado[1])
-    print("Son iguales ignorando mayusculas:", resultado[2])
-
-    # Solicitar texto y palabra
-    texto = input("\nIngresa un texto: ")
-
-    if texto.lower() == "salir":
-        break
-
-    palabra = input("Ingresa la palabra que deseas contar: ")
-
-    if palabra.lower() == "salir":
-        break
-
-    cantidad = utilidades.contar_palabra(texto, palabra)
-
-    print("\nLa palabra aparece", cantidad, "veces.")
-
-    # Solicitar nombre completo
-    nombre = input("\nIngresa tu nombre completo: ")
-
-    if nombre.lower() == "salir":
-        break
-
-    print("Nombre en mayusculas:",
-          utilidades.nombre_mayusculas(nombre))
-
-    print("\n===== FIN DE LA CONSULTA =====")
-
-
-print("\nPrograma finalizado")
+    else:
+        print("\nOpcion no valida. Intenta nuevamente.")
